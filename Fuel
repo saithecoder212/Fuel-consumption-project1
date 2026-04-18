@@ -1,0 +1,73 @@
+def calculate_efficiency(distance, fuel):
+    if fuel == 0:
+        return 0
+    return distance / fuel
+
+
+def suggest_speed(speed):
+    if speed < 40:
+        return "Increase speed for better efficiency"
+    elif 40 <= speed <= 60:
+        return "Optimal speed! Good fuel efficiency"
+    else:
+        return "Reduce speed to save fuel"
+
+
+def calculate_cost(fuel, price_per_liter):
+    return fuel * price_per_liter
+
+
+def main():
+    print("🚗 Fuel Consumption Optimization System\n")
+
+    try:
+        n = int(input("Enter number of vehicles: "))
+    except ValueError:
+        print("Invalid input! Please enter a number.")
+        return
+
+    best_efficiency = 0
+    best_vehicle = ""
+
+    for i in range(n):
+        print(f"\n--- Vehicle {i+1} ---")
+
+        name = input("Enter vehicle name: ")
+
+        try:
+            distance = float(input("Enter distance (km): "))
+            fuel = float(input("Enter fuel used (liters): "))
+            speed = float(input("Enter average speed (km/h): "))
+            price = float(input("Enter fuel price per liter: "))
+        except ValueError:
+            print("Invalid input! Skipping this vehicle...")
+            continue
+
+        efficiency = calculate_efficiency(distance, fuel)
+        suggestion = suggest_speed(speed)
+        cost = calculate_cost(fuel, price)
+
+        print("\nResult:")
+        print(f"Vehicle: {name}")
+        print(f"Fuel Efficiency: {efficiency:.2f} km/l")
+        print(f"Fuel Cost: ₹{cost:.2f}")
+        print(f"Suggestion: {suggestion}")
+
+        # Track best vehicle
+        if efficiency > best_efficiency:
+            best_efficiency = efficiency
+            best_vehicle = name
+
+        # Save to file
+        with open("fuel_data.txt", "a") as file:
+            file.write(f"{name}, {efficiency:.2f}, {cost:.2f}\n")
+
+    print("\n🏆 Best Vehicle:")
+    if best_vehicle:
+        print(f"{best_vehicle} with {best_efficiency:.2f} km/l efficiency")
+    else:
+        print("No valid data entered.")
+
+
+if __name__ == "__main__":
+    main()
